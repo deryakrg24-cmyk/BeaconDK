@@ -1,0 +1,85 @@
+@model IEnumerable<BeaconDK.Models.Kitap>
+@{
+    ViewData["Title"] = "Kitap Listesi";
+}
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body { background-color: #f8fafc; }
+    .page-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); padding: 2rem; }
+    .table-theme thead { background-color: #4f46e5; color: white; }
+    .table-theme th { font-weight: 600; padding: 1rem; border: none; }
+    .table-theme td { padding: 1rem; vertical-align: middle; color: #334155; }
+    .badge-category { background-color: #e0e7ff; color: #4338ca; font-weight: 600; padding: 0.4rem 0.75rem; border-radius: 6px; }
+    .badge-stock { background-color: #f0fdf4; color: #166534; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 50%; }
+    .btn-add { background-color: #059669; color: white; border-radius: 8px; font-weight: 500; padding: 0.6rem 1.2rem; }
+    .btn-action { background-color: #4f46e5; color: white; border-radius: 8px; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border: none; }
+    .btn-action:hover { background-color: #3730a3; color: white; }
+</style>
+
+<div class="container mt-5">
+    <div class="page-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-dark mb-1"><i class="fa-solid fa-book me-2" style="color:#4f46e5;"></i>Kitap Kataloğu</h2>
+                <p class="text-muted small mb-0">Kütüphanede bulunan tüm aktif eserlerin listesi</p>
+            </div>
+            @if (User.Identity?.Name == "deryakrg24@gmail.com")
+            {
+                <a asp-controller="Kitap" asp-action="Ekle" class="btn btn-add shadow-sm">
+                    <i class="fa-solid fa-plus me-2"></i>Yeni Kitap Ekle
+                </a>
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-theme mb-0">
+                <thead>
+                    <tr>
+                        <th><i class="fa-solid fa-bookmark me-2"></i>Kitap Başlığı</th>
+                        <th><i class="fa-solid fa-pen-feather me-2"></i>Yazar</th>
+                        <th><i class="fa-solid fa-barcode me-2"></i>ISBN</th>
+                        <th><i class="fa-solid fa-calendar me-2"></i>Yayın Yılı</th>
+                        <th><i class="fa-solid fa-boxes-stacked me-2"></i>Stok</th>
+                        <th><i class="fa-solid fa-tags me-2"></i>Kategori</th>
+                        <th class="text-center"><i class="fa-solid fa-gear me-2"></i>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold text-dark">@item.Baslik</td>
+                            <td>@item.Yazar</td>
+                            <td class="text-muted font-monospace">@item.ISBN</td>
+                            <td>@item.YayinYili</td>
+                            <td><span class="badge-stock">@item.StokAdedi</span></td>
+                            <td><span class="badge-category">@item.Kategori</span></td>
+                            <td class="text-center">
+                                @if (item.StokAdedi > 0 && User.Identity?.Name != "deryakrg24@gmail.com")
+                                {
+                                    <a asp-controller="Odunc" asp-action="Ekle" asp-route-kitapId="@item.Id" class="btn btn-action shadow-sm">
+                                        <i class="fa-solid fa-plus-circle me-1"></i>Kütüphaneme Ekle
+                                    </a>
+                                }
+                                else if (item.StokAdedi <= 0)
+                                {
+                                    <span class="badge bg-danger">Stok Yok</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

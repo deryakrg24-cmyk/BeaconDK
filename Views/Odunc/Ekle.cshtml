@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Ödünç Al";
+}
+
+<div class="container mt-4">
+    <h2>📤 Kitap Ödünç Al</h2>
+    <form asp-action="Ekle" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="KitapId" value="@ViewBag.KitapId" />
+        <input type="hidden" name="OduncTarihi" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss")" />
+        <input type="hidden" name="Iade" value="false" />
+        <div class="mb-3">
+            <label class="form-label">Kullanıcı Adı</label>
+            <input name="KullaniciAdi" class="form-control" value="@User.Identity?.Name" required />
+        </div>
+        <button type="submit" class="btn btn-success">Ödünç Al</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </form>
+</div>

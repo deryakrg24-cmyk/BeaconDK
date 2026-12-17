@@ -1,0 +1,48 @@
+/* _content/BeaconDK/Views/Shared/_Layout.cshtml.rz.scp.css */
+
+
+a.navbar-brand[b-u0zz5xeeyx] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-u0zz5xeeyx] {
+  color: #0077cc;
+}
+
+.btn-primary[b-u0zz5xeeyx] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-u0zz5xeeyx], .nav-pills .show > .nav-link[b-u0zz5xeeyx] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-u0zz5xeeyx] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-u0zz5xeeyx] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-u0zz5xeeyx] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-u0zz5xeeyx] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-u0zz5xeeyx] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}

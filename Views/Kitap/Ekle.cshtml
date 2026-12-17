@@ -1,0 +1,36 @@
+@model BeaconDK.Models.Kitap
+@{
+    ViewData["Title"] = "Kitap Ekle";
+}
+
+<div class="container mt-4">
+    <h2>📖 Yeni Kitap Ekle</h2>
+    <form asp-action="Ekle" method="post">
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <input asp-for="Baslik" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Yazar</label>
+            <input asp-for="Yazar" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">ISBN</label>
+            <input asp-for="ISBN" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Yayın Yılı</label>
+            <input asp-for="YayinYili" class="form-control" type="number" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Stok Adedi</label>
+            <input asp-for="StokAdedi" class="form-control" type="number" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Kategori</label>
+            <input asp-for="Kategori" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-success">Kaydet</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+    </form>
+</div>
